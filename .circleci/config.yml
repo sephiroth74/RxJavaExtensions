@@ -1,7 +1,7 @@
 version: 2.1
 
 orbs:
-  android: circleci/android@3.0.2
+  android: circleci/android@3.2.0
 
 jobs:
   test:
@@ -22,7 +22,8 @@ jobs:
           no-window: true
           restore-gradle-cache-prefix: v1a
 
-      - android/run-tests
+      - android/run-tests:
+          test-command: ./gradlew :RxJavaExtensions:createDebugCoverageReport
 
       - android/save-gradle-cache:
           cache-prefix: v1a
@@ -48,7 +49,7 @@ jobs:
     steps:
       - checkout
       - restore_cache:
-          key: jars-{{ checksum "build.gradle" }}-{{ checksum  "RxJavaExtensions/build.gradle" }}
+          key: jars-{{ checksum "gradle/libs.versions.toml" }}-{{ checksum "gradle/wrapper/gradle-wrapper.properties" }}-{{ checksum "RxJavaExtensions/build.gradle.kts" }}
 
       - run:
           name: Chmod permissions if permission for Gradlew Dependencies fail, use this.
@@ -56,12 +57,12 @@ jobs:
 
       - run:
           name: Download Dependencies
-          command: ./gradlew androidDependencies
+          command: ./gradlew :RxJavaExtensions:dependencies
 
       - save_cache:
           paths:
             - ~/.gradle
-          key: jars-{{ checksum "build.gradle" }}-{{ checksum  "RxJavaExtensions/build.gradle" }}
+          key: jars-{{ checksum "gradle/libs.versions.toml" }}-{{ checksum "gradle/wrapper/gradle-wrapper.properties" }}-{{ checksum "RxJavaExtensions/build.gradle.kts" }}
 
       - run:
           name: Build

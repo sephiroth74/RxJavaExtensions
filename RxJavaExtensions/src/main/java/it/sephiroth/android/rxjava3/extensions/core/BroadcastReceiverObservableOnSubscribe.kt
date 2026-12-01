@@ -41,7 +41,9 @@ internal class BroadcastReceiverObservableOnSubscribe(
             Log.v(TAG, "registering receiver")
             context.registerReceiver(
                 broadcastReceiver,
-                intentFilter
+                intentFilter,
+                broadcastPermission,
+                schedulerHandler
             )
         }
 
